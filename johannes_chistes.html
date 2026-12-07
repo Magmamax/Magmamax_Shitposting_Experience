@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Johannes Chistes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #44a9b8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, Helvetica, sans-serif;
+      padding: 20px 16px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .contenedor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 1100px;
+    }
+
+    .imagen-principal {
+      max-width: 100%;
+      max-height: 55vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 0;
+      image-rendering: auto;
+    }
+
+    .boton-chiste {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin-top: -150px;
+      cursor: pointer;
+      outline: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      max-width: 65%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .boton-chiste img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .caja-frases {
+      margin-top: 20px;
+      width: 100%;
+      max-width: 700px;
+      min-height: 80px;
+      padding: 14px 18px;
+      background-color: transparent;
+      color: #ffffff;
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+      font-weight: bold;
+      line-height: 1.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35);
+      word-wrap: break-word;
+    }
+
+    /* Botón para compartir en X */
+    .boton-x {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 10px 20px;
+      background-color: #000000;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border-radius: 999px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .boton-x.visible {
+      display: inline-flex;
+    }
+
+    .boton-x:hover {
+      background-color: #1d1d1d;
+      transform: translateY(-2px);
+    }
+
+    .boton-x:active {
+      transform: translateY(0);
+    }
+
+    .icono-x {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Ajustes específicos para pantallas pequeñas (móviles) */
+    @media (max-width: 600px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .imagen-principal {
+        max-height: 46vh;
+        margin-bottom: 0;
+      }
+
+      .caja-frases {
+        margin-top: 16px;
+        min-height: 70px;
+        padding: 10px 12px;
+      }
+
+      .boton-x {
+        font-size: 0.9rem;
+        padding: 9px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="contenedor">
+    <!-- Imagen principal centrada -->
+    <img id="img-johannes" src="img/johannes.png" alt="Johannes" class="imagen-principal">
+
+    <!-- Botón interactivo justo debajo de la imagen -->
+    <button id="btn-generar" class="boton-chiste" type="button" aria-label="Generar frase al azar">
+      <img id="img-boton" src="img/j_button_01.png" alt="Presionar para generar frase">
+    </button>
+
+    <!-- Caja de texto transparente -->
+    <div id="caja-frases" class="caja-frases" aria-live="polite">
+      Presiona el botón para generar una frase...
+    </div>
+
+    <!-- Botón para compartir en X.com -->
+    <a id="btn-compartir-x" class="boton-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir frase en X">
+      <svg class="icono-x" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      <span>Compartir en X</span>
+    </a>
+  </main>
+
+  <script>
+    // Lista de frases
+    const frases = [
+      "SI LO NOMBRAN CABALLERO SERIA SIR CUNFERENCIA.",
+      "SU DIETA PARLAMENTARIA VENÍA CON PAPAS FRITAS.",
+      "SI LO CREMAN SALE CRUDO.",
+      "NO PIDE UBER, PIDE UN FLETE.",
+      "AL BRAZO DE REINA LE DICE CHOCMAN.",
+      "DE CADA 5 WATONES, 4 SON JOHANNES KAISER.",
+      "SI SE QUEDA DORMIDO EN LA PLAYA GREENPEACE TRATA DE DEVOLVERLO AL MAR.",
+      "EL ELECTROCARDIOGRAMA SE LO MIDEN EN ESCALA RICHTER.",
+      "SE LIMPIA EL HOYO USANDO GPS.",
+      "SU SIGNO ZODIACAL ES CUARTO DE LIBRA.",
+      " SU TIPO DE SANGRE ES AB MAYO."
+    ];
+
+    // Enlace definitivo a la página web
+    const URL_PAGINA = "https://magmamax.github.io/Magmamax_Shitposting_Experience/johannes_chistes.html";
+
+    const imgJohannes = document.getElementById("img-johannes");
+    const btnGenerar = document.getElementById("btn-generar");
+    const imgBoton = document.getElementById("img-boton");
+    const cajaFrases = document.getElementById("caja-frases");
+    const btnCompartirX = document.getElementById("btn-compartir-x");
+
+    const imgNormal = "img/j_button_01.png";
+    const imgPresionado = "img/j_button_02.png";
+
+    // Precarga la imagen del botón presionado
+    const precarga = new Image();
+    precarga.src = imgPresionado;
+
+    // 1. Agrandar johannes.png en un 100%
+    function escalarJohannes() {
+      if (imgJohannes.naturalWidth > 0) {
+        imgJohannes.style.width = (imgJohannes.naturalWidth * 2) + "px";
+      }
+    }
+
+    // 2. Reducir el botón en un 70%
+    let botonEscalado = false;
+    function escalarBoton() {
+      if (!botonEscalado && imgBoton.naturalWidth > 0) {
+        imgBoton.style.width = (imgBoton.naturalWidth * 0.3) + "px";
+        botonEscalado = true;
+      }
+    }
+
+    if (imgJohannes.complete) {
+      escalarJohannes();
+    } else {
+      imgJohannes.addEventListener("load", escalarJohannes);
+    }
+
+    if (imgBoton.complete) {
+      escalarBoton();
+    } else {
+      imgBoton.addEventListener("load", escalarBoton);
+    }
+
+    // Actualiza el enlace de X.com con el formato solicitado y el link definitivo
+    function actualizarEnlaceX(frase) {
+      const textoPost = `Mi chiste del watón Kaiser es: \nJOHANNES KAISER ES TAN WATÓN QUE ${frase}`;
+      const intentUrl = `https://x.com/intent/post?text=${encodeURIComponent(textoPost)}&url=${encodeURIComponent(URL_PAGINA)}`;
+
+      btnCompartirX.href = intentUrl;
+      btnCompartirX.classList.add("visible");
+    }
+
+    // Generador de frases
+    let ultimoIndice = -1;
+
+    function generarFrase() {
+      if (frases.length === 0) return;
+
+      let nuevoIndice;
+      if (frases.length === 1) {
+        nuevoIndice = 0;
+      } else {
+        do {
+          nuevoIndice = Math.floor(Math.random() * frases.length);
+        } while (nuevoIndice === ultimoIndice);
+      }
+
+      ultimoIndice = nuevoIndice;
+      const fraseElegida = frases[nuevoIndice];
+
+      cajaFrases.textContent = fraseElegida;
+      actualizarEnlaceX(fraseElegida);
+    }
+
+    function presionarBoton() {
+      imgBoton.src = imgPresionado;
+    }
+
+    function soltarBoton() {
+      imgBoton.src = imgNormal;
+    }
+
+    // Eventos de mouse
+    btnGenerar.addEventListener("mousedown", presionarBoton);
+    btnGenerar.addEventListener("mouseup", soltarBoton);
+    btnGenerar.addEventListener("mouseleave", soltarBoton);
+
+    // Eventos táctiles
+    btnGenerar.addEventListener("touchstart", presionarBoton, { passive: true });
+    btnGenerar.addEventListener("touchend", soltarBoton);
+    btnGenerar.addEventListener("touchcancel", soltarBoton);
+
+    // Clic principal
+    btnGenerar.addEventListener("click", generarFrase);
+  </script>
+
+</body>
+</html>
