@@ -32,15 +32,6 @@
       max-width: 1100px;
     }
 
-    .zona-captura {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      padding: 16px;
-      background-color: #44a9b8;
-    }
-
     .imagen-principal {
       max-width: 100%;
       max-height: 55vh;
@@ -56,7 +47,7 @@
       background: transparent;
       border: none;
       padding: 0;
-      margin-top: 0; /* Posición y tamaño proporcionales calculados en tiempo real por JS */
+      margin-top: 4px;
       cursor: pointer;
       outline: none;
       user-select: none;
@@ -71,7 +62,7 @@
 
     .boton-chiste img {
       display: block;
-      width: 100%;
+      max-width: 100%;
       height: auto;
       pointer-events: none;
     }
@@ -84,7 +75,7 @@
       padding: 14px 18px;
       background-color: transparent;
       color: #ffffff;
-      font-size: clamp(1.3rem, 3.8vw, 1.6rem);
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
       font-weight: bold;
       line-height: 1.4;
       display: flex;
@@ -94,66 +85,37 @@
       word-wrap: break-word;
     }
 
-    /* Contenedor de botones para compartir (uno arriba del otro) */
-    .acciones-compartir {
+    /* Botón para compartir en X */
+    .boton-x {
       display: none;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .acciones-compartir.visible {
-      display: flex;
-    }
-
-    /* Estilos compartidos de los botones de redes sociales */
-    .boton-x,
-    .boton-ig {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 240px;
       gap: 8px;
+      margin-top: 12px;
       padding: 10px 20px;
+      background-color: #000000;
       color: #ffffff;
       text-decoration: none;
-      font-family: inherit;
       font-size: 0.95rem;
       font-weight: bold;
-      border: none;
       border-radius: 999px;
-      cursor: pointer;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .boton-x {
-      background-color: #000000;
+    .boton-x.visible {
+      display: inline-flex;
     }
 
-    .boton-ig {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    }
-
-    .boton-x:hover,
-    .boton-ig:hover {
+    .boton-x:hover {
+      background-color: #1d1d1d;
       transform: translateY(-2px);
-      opacity: 0.92;
     }
 
-    .boton-x:active,
-    .boton-ig:active {
+    .boton-x:active {
       transform: translateY(0);
     }
 
-    .boton-ig:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .icono-x,
-    .icono-ig {
+    .icono-x {
       width: 16px;
       height: 16px;
       fill: currentColor;
@@ -165,10 +127,6 @@
         padding: 16px 12px;
       }
 
-      .zona-captura {
-        padding: 10px;
-      }
-
       .imagen-principal {
         max-height: 46vh;
         margin-bottom: 0;
@@ -178,53 +136,38 @@
         margin-top: 16px;
         min-height: 70px;
         padding: 10px 12px;
-        font-size: 1.35rem;
       }
 
-      .boton-x,
-      .boton-ig {
+      .boton-x {
         font-size: 0.9rem;
         padding: 9px 18px;
       }
     }
   </style>
-  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 </head>
 <body>
 
   <main class="contenedor">
-    <!-- Zona central que saldrá en la captura de pantalla -->
-    <div id="zona-captura" class="zona-captura">
-      <!-- Imagen principal centrada -->
-      <img id="img-johannes" src="img/johannes.png" alt="Johannes" class="imagen-principal">
+    <!-- Imagen principal centrada -->
+    <img id="img-johannes" src="img/johannes.png" alt="Johannes" class="imagen-principal">
 
-      <!-- Botón interactivo proporcionado justo debajo de la imagen -->
-      <button id="btn-generar" class="boton-chiste" type="button" aria-label="Generar frase al azar">
-        <img id="img-boton" src="img/j_button_01.png" alt="Presionar para generar frase">
-      </button>
+    <!-- Botón interactivo justo debajo de la imagen -->
+    <button id="btn-generar" class="boton-chiste" type="button" aria-label="Generar frase al azar">
+      <img id="img-boton" src="img/j_button_01.png" alt="Presionar para generar frase">
+    </button>
 
-      <!-- Caja de texto transparente -->
-      <div id="caja-frases" class="caja-frases" aria-live="polite">
-        Presiona el botón para generar una frase...
-      </div>
+    <!-- Caja de texto transparente -->
+    <div id="caja-frases" class="caja-frases" aria-live="polite">
+      Presiona el botón para generar una frase...
     </div>
 
-    <!-- Botones de redes sociales apilados (fuera de la captura) -->
-    <div id="contenedor-compartir" class="acciones-compartir">
-      <a id="btn-compartir-x" class="boton-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir frase en X">
-        <svg class="icono-x" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-        <span>Compartir en X</span>
-      </a>
-
-      <button id="btn-compartir-ig" class="boton-ig" type="button" aria-label="Compartir captura en Instagram">
-        <svg class="icono-ig" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-        </svg>
-        <span id="texto-btn-ig">Compartir en Instagram</span>
-      </button>
-    </div>
+    <!-- Botón para compartir en X.com -->
+    <a id="btn-compartir-x" class="boton-x" href="#" target="_blank" rel="noopener noreferrer" aria-label="Compartir frase en X">
+      <svg class="icono-x" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+      <span>Compartir en X</span>
+    </a>
   </main>
 
   <script>
@@ -246,19 +189,11 @@
     // Enlace definitivo a la página web
     const URL_PAGINA = "https://magmamax.github.io/Magmamax_Shitposting_Experience/johannes_chistes.html";
 
-    // Porcentaje del alto de johannes.png que subirá el botón (0.28 = 28%).
-    // Súbelo (ej. 0.32) o bájalo (ej. 0.22) si quieres ajustar la altura.
-    const PROPORCION_SUBIDA_BOTON = 0.28;
-
     const imgJohannes = document.getElementById("img-johannes");
     const btnGenerar = document.getElementById("btn-generar");
     const imgBoton = document.getElementById("img-boton");
     const cajaFrases = document.getElementById("caja-frases");
     const btnCompartirX = document.getElementById("btn-compartir-x");
-    const contenedorCompartir = document.getElementById("contenedor-compartir");
-    const btnCompartirIG = document.getElementById("btn-compartir-ig");
-    const textoBtnIG = document.getElementById("texto-btn-ig");
-    const zonaCaptura = document.getElementById("zona-captura");
 
     const imgNormal = "img/j_button_01.png";
     const imgPresionado = "img/j_button_02.png";
@@ -267,70 +202,44 @@
     const precarga = new Image();
     precarga.src = imgPresionado;
 
-    // Guarda el ancho original del botón normal (01) para mantener siempre la misma proporción
-    let anchoNaturalBoton = 0;
-
-    // Ajusta tanto la posición vertical como el tamaño del botón en proporción exacta a johannes.png
-    function sincronizarProporcionBoton() {
-      const rectJohannes = imgJohannes.getBoundingClientRect();
-
-      // 1. Distancia vertical proporcional al alto actual en pantalla de johannes.png
-      if (rectJohannes.height > 0) {
-        btnGenerar.style.marginTop = `-${rectJohannes.height * PROPORCION_SUBIDA_BOTON}px`;
-      }
-
-      // 2. Tamaño del botón proporcional: johannes al 200% (* 2) y botón al 30% (* 0.3)
-      // Si johannes se reduce en móvil, el botón se reduce exactamente en la misma proporción
-      if (imgJohannes.naturalWidth > 0 && anchoNaturalBoton > 0 && rectJohannes.width > 0) {
-        const anchoIdealJohannes = imgJohannes.naturalWidth * 2;
-        const factorEscalaActual = rectJohannes.width / anchoIdealJohannes;
-        btnGenerar.style.width = `${anchoNaturalBoton * 0.3 * factorEscalaActual}px`;
-      }
-    }
-
-    function inicializarJohannes() {
+    // 1. Agrandar johannes.png en un 100%
+    function escalarJohannes() {
       if (imgJohannes.naturalWidth > 0) {
-        imgJohannes.style.width = `${imgJohannes.naturalWidth * 2}px`;
-        sincronizarProporcionBoton();
+        imgJohannes.style.width = (imgJohannes.naturalWidth * 2) + "px";
       }
     }
 
-    function inicializarBoton() {
-      if (!anchoNaturalBoton && imgBoton.naturalWidth > 0) {
-        anchoNaturalBoton = imgBoton.naturalWidth;
-        sincronizarProporcionBoton();
+    // 2. Reducir el botón en un 70%
+    let botonEscalado = false;
+    function escalarBoton() {
+      if (!botonEscalado && imgBoton.naturalWidth > 0) {
+        imgBoton.style.width = (imgBoton.naturalWidth * 0.3) + "px";
+        botonEscalado = true;
       }
     }
 
     if (imgJohannes.complete) {
-      inicializarJohannes();
+      escalarJohannes();
     } else {
-      imgJohannes.addEventListener("load", inicializarJohannes);
+      imgJohannes.addEventListener("load", escalarJohannes);
     }
 
     if (imgBoton.complete) {
-      inicializarBoton();
+      escalarBoton();
     } else {
-      imgBoton.addEventListener("load", inicializarBoton);
+      imgBoton.addEventListener("load", escalarBoton);
     }
 
-    // Observa cualquier cambio de tamaño de la imagen o de la ventana para mantener la proporción exacta
-    if (window.ResizeObserver) {
-      const observer = new ResizeObserver(sincronizarProporcionBoton);
-      observer.observe(imgJohannes);
-    }
-    window.addEventListener("resize", sincronizarProporcionBoton);
-
-    // Actualiza el enlace de X.com y muestra los botones de compartir
+    // Actualiza el enlace de X.com con el formato solicitado y el link definitivo
     function actualizarEnlaceX(frase) {
       const textoPost = `Mi chiste del watón Kaiser es: \nJOHANNES KAISER ES TAN WATÓN QUE ${frase}`;
       const intentUrl = `https://x.com/intent/post?text=${encodeURIComponent(textoPost)}&url=${encodeURIComponent(URL_PAGINA)}`;
 
       btnCompartirX.href = intentUrl;
-      contenedorCompartir.classList.add("visible");
+      btnCompartirX.classList.add("visible");
     }
 
-    // Generador de frases sin repetir la inmediatamente anterior
+    // Generador de frases
     let ultimoIndice = -1;
 
     function generarFrase() {
@@ -370,51 +279,8 @@
     btnGenerar.addEventListener("touchend", soltarBoton);
     btnGenerar.addEventListener("touchcancel", soltarBoton);
 
-    // Clic principal para generar frase
+    // Clic principal
     btnGenerar.addEventListener("click", generarFrase);
-
-    // Tomar captura del centro y compartir en Instagram (móvil) o descargar (PC)
-    async function compartirEnInstagram() {
-      btnCompartirIG.disabled = true;
-      const textoOriginal = textoBtnIG.textContent;
-      textoBtnIG.textContent = "Capturando...";
-
-      try {
-        const canvas = await html2canvas(zonaCaptura, {
-          backgroundColor: "#44a9b8",
-          scale: 2
-        });
-
-        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
-        const archivoImagen = new File([blob], "johannes_chiste.png", { type: "image/png" });
-
-        // Si está en móvil y soporta compartir archivos directamente a apps
-        if (navigator.canShare && navigator.canShare({ files: [archivoImagen] })) {
-          await navigator.share({
-            files: [archivoImagen],
-            title: "Johannes Chistes",
-            text: `Mi chiste del watón Kaiser 😂 ${URL_PAGINA}`
-          });
-        } else {
-          // En PC: descarga la captura lista para subir
-          const enlaceDescarga = document.createElement("a");
-          enlaceDescarga.href = URL.createObjectURL(blob);
-          enlaceDescarga.download = "johannes_chiste.png";
-          enlaceDescarga.click();
-          URL.revokeObjectURL(enlaceDescarga.href);
-        }
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          console.error("Error al generar la captura:", error);
-          alert("Para capturar la imagen, abre la página desde un servidor local (Live Server) o en GitHub Pages.");
-        }
-      } finally {
-        btnCompartirIG.disabled = false;
-        textoBtnIG.textContent = textoOriginal;
-      }
-    }
-
-    btnCompartirIG.addEventListener("click", compartirEnInstagram);
   </script>
 
 </body>
